@@ -49,11 +49,10 @@ namespace MyApp.Namespace
             return Ok();
         }
 
-        [HttpDelete, ActionName("DeleteCustomer/{id}")]
-        public IActionResult UpdateCustomer([FromRoute] string id)
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> UpdateCustomer([FromRoute] int id)
         {
-            
-            return Ok();
+            return Ok(await _customerService.Delete(id));
         }
     }
 }

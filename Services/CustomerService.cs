@@ -54,7 +54,14 @@ namespace manufacture_practice.Services
         }
         public async Task<bool> Delete(int id)
         {
-            return false;
+            var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Id == id);
+
+            if(customer == null) return false;
+
+            _db.Remove(customer);
+            await _db.SaveChangesAsync();   
+
+            return true;
         }
 
         private CustomerResponseDTO ToResponse(Customer customer)
