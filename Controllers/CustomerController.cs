@@ -32,7 +32,8 @@ namespace MyApp.Namespace
         [HttpPost("CreateCustomer")]
         public async Task<IActionResult> CreateCustomer(CustomerRequestDTO customer)
         {
-            return Ok(await _customerService.CreateAsync(customer));
+            var createdCustomer = await _customerService.CreateAsync(customer);
+            return CreatedAtAction(nameof(GetCustomer), new { id = createdCustomer.Id }, createdCustomer);
         }
 
         [HttpPut("{id}")]
@@ -44,7 +45,8 @@ namespace MyApp.Namespace
         [HttpDelete("{id}")]
         public async Task<IActionResult> UpdateCustomer([FromRoute] int id)
         {
-            return Ok(await _customerService.Delete(id));
+            var deleted = await _customerService.Delete(id);
+            return deleted ? NoContent() : NotFound();
         }
     }
 }
