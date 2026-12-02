@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using manufacture_practice.Model.Interfaces;
-using manufacture_practice.Entities.DTO.Customer;
+using manufacture_practice.Model.DTO.Customer;
 
 namespace MyApp.Namespace
 {

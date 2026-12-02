@@ -1,4 +1,4 @@
-namespace manufacture_practice.Entities.DTO.Customer
+namespace manufacture_practice.Model.DTO.Customer
 {
     public record CustomerResponseDTO(
         int Id,

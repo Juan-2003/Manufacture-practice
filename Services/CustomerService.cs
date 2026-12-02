@@ -3,7 +3,7 @@ using manufacture_practice.Model.Entities;
 using Microsoft.EntityFrameworkCore;
 using manufacture_practice.Services;
 using manufacture_practice.Model.Interfaces;
-using manufacture_practice.Entities.DTO.Customer;
+using manufacture_practice.Model.DTO.Customer;
 
 
 namespace manufacture_practice.Services

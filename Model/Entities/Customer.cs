@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using manufacture_practice.Entities.DTO.Customer;
+using manufacture_practice.Model.DTO.Customer;
 
 namespace manufacture_practice.Model.Entities
 {
