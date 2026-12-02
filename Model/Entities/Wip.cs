@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using manufacture_practice.Model.DTO.Wip;
+using manufacture_practice.Model.Enums;
 
 namespace manufacture_practice.Model.Entities
 {
@@ -13,8 +14,8 @@ namespace manufacture_practice.Model.Entities
         public string WorkOrder {get;set;}
         public int CustomerId {get;set;}
         public string PartNumber {get;set;}
-        public string Operation {get;set;}
-        public string Status {get;set;}
+        public Operation Operation {get;set;}
+        public Status Status {get;set;}
 
         [ForeignKey(nameof(CustomerId))]
         public Customer Customer {get;set;}

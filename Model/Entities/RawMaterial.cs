@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using manufacture_practice.Model.Enums;
 namespace manufacture_practice.Model.Entities
 {
     [Table("Raw_material")]
@@ -10,6 +11,6 @@ namespace manufacture_practice.Model.Entities
         public string PartNumber {get;set;}
         public string Description {get;set;}
         public int OnHandQty {get;set;}
-        public string UnitOfMeasure {get;set;}
+        public UnitOfMeasure UnitOfMeasure {get;set;}
     }
 }

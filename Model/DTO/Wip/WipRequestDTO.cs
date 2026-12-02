@@ -1,3 +1,4 @@
+using manufacture_practice.Model.Enums;
 namespace manufacture_practice.Model.DTO.Wip
 {
     public record WipRequestDTO(
@@ -5,8 +6,8 @@ namespace manufacture_practice.Model.DTO.Wip
         string WorkOrder,
         int CustomerId,
         string PartNumber,
-        string Operation,
-        string Status,
+        Operation Operation,
+        Status Status,
         bool Enabled,
         string UpdatedBy
     );
