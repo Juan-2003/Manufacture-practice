@@ -47,10 +47,19 @@ namespace manufacture_practice.Services
 
             return ToResponse(newCustomer);
         }
-        public async Task<bool> UpdateAsync(int id, CustomerRequestDTO customer)
+        public async Task<CustomerResponseDTO> UpdateAsync(int id, CustomerRequestDTO customer)
         {
-            return false;
-            
+            Customer customerDB = await _db.Customers.FirstOrDefaultAsync(c=>c.Id == id);
+
+            if(customerDB == null)
+            {
+                throw new Exception($"Customer with id: {id} not found");
+            }
+
+            customerDB.Update(customer);
+            await _db.SaveChangesAsync();
+
+            return ToResponse(customerDB);
         }
         public async Task<bool> Delete(int id)
         {
@@ -65,7 +74,7 @@ namespace manufacture_practice.Services
         }
 
         private CustomerResponseDTO ToResponse(Customer customer)
-                     => new (customer.Id, customer.Name, customer.CustomerCode);
+                     => new (customer.Id, customer.Name, customer.CustomerCode, customer.Enabled);
 
        
     }

@@ -35,18 +35,10 @@ namespace MyApp.Namespace
             return Ok(await _customerService.CreateAsync(customer));
         }
 
-        [HttpPut, ActionName("UpdateCustomer")]
-        public IActionResult UpdateCustomer()
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateCustomer([FromRoute] int id, CustomerRequestDTO customer)
         {
-            
-            return Ok();
-        }
-
-        [HttpPatch, ActionName("UpdateCustomers")]
-        public IActionResult UpdateCustomers()
-        {
-            
-            return Ok();
+            return Ok(await _customerService.UpdateAsync(id,customer));
         }
 
         [HttpDelete("{id}")]

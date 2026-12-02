@@ -17,7 +17,16 @@ namespace manufacture_practice.Model.Entities
         {
             Name = customer.Name;
             CustomerCode = customer.CustomerCode;
-            Enabled = true;
+            Enabled = customer.Enabled;
+            Updated = DateTime.UtcNow;
+            UpdatedBy = customer.UpdatedBy;
+        }
+
+        public void Update(CustomerRequestDTO customer)
+        {
+            Name = customer.Name;
+            CustomerCode = customer.CustomerCode;
+            Enabled = customer.Enabled;
             Updated = DateTime.UtcNow;
             UpdatedBy = customer.UpdatedBy;
         }
