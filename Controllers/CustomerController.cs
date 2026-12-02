@@ -43,7 +43,7 @@ namespace MyApp.Namespace
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> UpdateCustomer([FromRoute] int id)
+        public async Task<IActionResult> DeleteCustomer([FromRoute] int id)
         {
             var deleted = await _customerService.Delete(id);
             return deleted ? NoContent() : NotFound();
