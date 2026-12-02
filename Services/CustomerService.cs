@@ -25,7 +25,11 @@ namespace manufacture_practice.Services
         }
         public async Task<CustomerResponseDTO> GetByIdAsync(int id)
         {
-            return ToResponse(await _db.Customers.FirstOrDefaultAsync(c => c.Id == id));
+            var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Id == id);
+
+            if(customer == null) return null;
+
+            return ToResponse(customer);
         }
 
         public async Task<CustomerResponseDTO> CreateAsync(CustomerRequestDTO customer)
@@ -34,7 +38,7 @@ namespace manufacture_practice.Services
                                     .AnyAsync(c => c.CustomerCode == customer.CustomerCode);
             if (customerAlreadyExist)
             {
-                throw new Exception("Error");
+                throw new Exception($"Customer with customer code: {customer.CustomerCode}. Already exist");
             }
 
             Customer newCustomer = new Customer(customer);
