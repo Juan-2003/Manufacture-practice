@@ -1,8 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using manufacture_practice.Model.DTO.Wip;
+
 namespace manufacture_practice.Model.Entities
 {
-    [Table("Wip")]
+    [Table("wip")]
     public class Wip : AuditableEntity
     {
         [Key]
@@ -15,7 +17,34 @@ namespace manufacture_practice.Model.Entities
         public string Status {get;set;}
 
         [ForeignKey(nameof(CustomerId))]
-        public Customer customer {get;set;}
+        public Customer Customer {get;set;}
+
+        public Wip(){}
+
+        public Wip(WipRequestDTO wip)
+        {
+            SerialNumber = wip.SerialNumber;
+            WorkOrder = wip.WorkOrder;
+            CustomerId = wip.CustomerId;
+            PartNumber = wip.PartNumber;
+            Operation = wip.Operation;
+            Status = wip.Status;
+            Enabled = wip.Enabled;
+            Updated = DateTime.UtcNow;
+            UpdatedBy = wip.UpdatedBy;
+        }
+
+        public void Update(WipRequestDTO wip)
+        {
+            SerialNumber = wip.SerialNumber;
+            WorkOrder = wip.WorkOrder;
+            CustomerId = wip.CustomerId;
+            PartNumber = wip.PartNumber;
+            Operation = wip.Operation;
+            Status = wip.Status;
+            Updated = DateTime.UtcNow;
+            UpdatedBy = wip.UpdatedBy;
+        }
         
     }
 }
