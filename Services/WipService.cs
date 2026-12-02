@@ -5,6 +5,7 @@ using manufacture_practice.Services;
 using manufacture_practice.Model.Interfaces;
 using manufacture_practice.Model.DTO.Wip;
 using manufacture_practice.Model.DTO.Customer;
+using manufacture_practice.Exceptions;
 
 namespace manufacture_practice.Services
 {
@@ -31,7 +32,10 @@ namespace manufacture_practice.Services
                 Include(w => w.Customer).
                 FirstOrDefaultAsync(c => c.Id == id);
 
-            if(wip == null) return null;
+            if(wip == null)
+            {
+                throw new NotFoundException($"Wip with id: {id} not found");
+            }
 
             return ToResponse(wip);
         }
@@ -45,12 +49,12 @@ namespace manufacture_practice.Services
                                     
             if (wipAlreadyExist)
             {
-                throw new Exception($"Wip with Serial Number: {wip.SerialNumber}. Already exist");
+                throw new ConflictException($"Wip with Serial Number: {wip.SerialNumber}. Already exist");
             }
 
             if (!customerExist)
             {
-                throw new Exception($"Customer with id: {wip.CustomerId} does not exist.");
+                throw new ConflictException($"Customer with id: {wip.CustomerId} does not exist.");
             }
 
             var customer = await _db.Customers
@@ -72,7 +76,7 @@ namespace manufacture_practice.Services
 
             if(wipDB == null)
             {
-                throw new Exception($"Wip with id: {id} not found");
+                throw new NotFoundException($"Wip with id: {id} not found");
             }
             
             wipDB.Update(wip);
@@ -84,7 +88,10 @@ namespace manufacture_practice.Services
         {
             var wip = await _db.Wips.FirstOrDefaultAsync(w => w.Id == id);
 
-            if(wip == null) return false;
+            if(wip == null)
+            {
+                throw new NotFoundException($"Wip with id: {id} not found");
+            }
 
             _db.Remove(wip);
             await _db.SaveChangesAsync();   

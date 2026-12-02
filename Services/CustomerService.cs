@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using manufacture_practice.Services;
 using manufacture_practice.Model.Interfaces;
 using manufacture_practice.Model.DTO.Customer;
+using manufacture_practice.Exceptions;
 
 
 namespace manufacture_practice.Services
@@ -27,7 +28,10 @@ namespace manufacture_practice.Services
         {
             var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Id == id);
 
-            if(customer == null) return null;
+            if(customer == null)
+            {
+                throw new NotFoundException($"Customer with id: {id} not found");
+            }
 
             return ToResponse(customer);
         }
@@ -38,7 +42,7 @@ namespace manufacture_practice.Services
                                     .AnyAsync(c => c.CustomerCode == customer.CustomerCode);
             if (customerAlreadyExist)
             {
-                throw new Exception($"Customer with customer code: {customer.CustomerCode}. Already exist");
+                throw new ConflictException($"Customer with customer code: {customer.CustomerCode}. Already exist");
             }
 
             Customer newCustomer = new Customer(customer);
@@ -53,7 +57,7 @@ namespace manufacture_practice.Services
 
             if(customerDB == null)
             {
-                throw new Exception($"Customer with id: {id} not found");
+                throw new NotFoundException($"Customer with id: {id} not found");
             }
 
             customerDB.Update(customer);
@@ -65,7 +69,10 @@ namespace manufacture_practice.Services
         {
             var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Id == id);
 
-            if(customer == null) return false;
+            if(customer == null)
+            {
+                throw new NotFoundException($"Customer with id: {id} not found");
+            }
 
             _db.Remove(customer);
             await _db.SaveChangesAsync();   

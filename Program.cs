@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using manufacture_practice.Data;
 using manufacture_practice.Services;
 using manufacture_practice.Model.Interfaces;
+using manufacture_practice.Exceptions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +23,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default"))
            .UseSnakeCaseNamingConvention());
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 app.MapControllers();   
 
