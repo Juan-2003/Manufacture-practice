@@ -1,5 +1,5 @@
 using manufacture_practice.Model.Entities;
-using manufacture_practice.Entities.DTO.Customer;
+using manufacture_practice.Model.DTO.Customer;
 
 namespace manufacture_practice.Model.Interfaces
 {
