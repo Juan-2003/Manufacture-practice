@@ -17,6 +17,11 @@ namespace manufacture_practice.Services
         {
             _db = db;
         }
+
+        /// <summary>
+        /// Retrieves all the enabled wips including the Customer entity
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<WipResponseDTO>> GetAllAsync()
         {
             var wips = await _db.Wips.
@@ -26,6 +31,13 @@ namespace manufacture_practice.Services
                 
             return wips.Select(ToResponse).ToList();
         }
+
+        /// <summary>
+        /// Retrieves the wip and the Customer entity if wip id exists
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
         public async Task<WipResponseDTO> GetByIdAsync(int id)
         {
             var wip = await _db.Wips.
@@ -39,6 +51,14 @@ namespace manufacture_practice.Services
 
             return ToResponse(wip);
         }
+
+        /// <summary>
+        /// Creates a new Wip if theres not already a wip with the same Serial Number, and also verifies 
+        /// that the user id exists.
+        /// </summary>
+        /// <param name="wip"></param>
+        /// <returns></returns>
+        /// <exception cref="ConflictException"></exception>
 
         public async Task<WipResponseDTO> CreateAsync(WipRequestDTO wip)
         {
@@ -68,6 +88,14 @@ namespace manufacture_practice.Services
 
             return ToResponse(newWip);
         }
+
+        /// <summary>
+        /// Updates a wip if its id exists
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="wip"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
         public async Task<WipResponseDTO> UpdateAsync(int id, WipRequestDTO wip)
         {
             Wip wipDB = await _db.Wips
@@ -84,6 +112,13 @@ namespace manufacture_practice.Services
 
             return ToResponse(wipDB);
         }
+
+        /// <summary>
+        /// Soft delete. Turn enabled to 'false' if the enabled id exists
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
         public async Task<bool> Delete(int id)
         {
             var wip = await _db.Wips.FirstOrDefaultAsync(w => w.Id == id);
@@ -99,6 +134,11 @@ namespace manufacture_practice.Services
             return true;
         }
 
+        /// <summary>
+        /// Maps from wip to WipResponseDTO
+        /// </summary>
+        /// <param name="wip"></param>
+        /// <returns></returns>
        private WipResponseDTO ToResponse(Wip wip) =>
         new(
             wip.Id,
@@ -114,6 +154,12 @@ namespace manufacture_practice.Services
             ToResponse(wip.Customer)
         );
 
+        /// <summary>
+        /// Maps from Wip and Customer to WipResponseDTO
+        /// </summary>
+        /// <param name="wip"></param>
+        /// <param name="customer"></param>
+        /// <returns></returns>
         private WipResponseDTO ToResponse(Wip wip, Customer customer) =>
         new(
             wip.Id,
@@ -128,6 +174,12 @@ namespace manufacture_practice.Services
             wip.UpdatedBy,
             ToResponse(customer)
         );
+
+        /// <summary>
+        /// Maps from Customer to CustomerResponseDTO
+        /// </summary>
+        /// <param name="customer"></param>
+        /// <returns></returns>
 
          private CustomerResponseDTO ToResponse(Customer customer)
                      => new (customer.Id, customer.Name, customer.CustomerCode, customer.Enabled);

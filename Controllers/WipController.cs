@@ -17,18 +17,32 @@ namespace MyApp.Namespace
             _wipService = wipService;
         }
 
+        /// <summary>
+        /// Retrieves all enabled wips
+        /// </summary>
+        /// <returns></returns>
         [HttpGet("getAllWips")]
         public async Task<IActionResult> GetAllWips()
         {
             return Ok(await _wipService.GetAllAsync());
         }
 
+        /// <summary>
+        /// Retrieves a specific Wip by id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpGet("{id}")]
         public async Task<IActionResult> GetWipById([FromRoute] int id)
         {
             return Ok(await _wipService.GetByIdAsync(id));
         }
 
+        /// <summary>
+        /// Creates a new Wip
+        /// </summary>
+        /// <param name="wip"></param>
+        /// <returns></returns>
         [HttpPost("CreateWip")]
         public async Task<IActionResult> CreateWip(WipRequestDTO wip)
         {
@@ -36,12 +50,23 @@ namespace MyApp.Namespace
             return CreatedAtAction(nameof(GetWipById), new { id = createdWip.Id }, createdWip);
         }
 
+        /// <summary>
+        /// Updates informacion of an existent wip
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="wip"></param>
+        /// <returns></returns>
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateWip([FromRoute] int id, WipRequestDTO wip)
         {
             return Ok(await _wipService.UpdateAsync(id,wip));
         }
 
+        /// <summary>
+        /// Soft delete of a wip
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteWip([FromRoute] int id)
         {

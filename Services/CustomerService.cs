@@ -17,6 +17,11 @@ namespace manufacture_practice.Services
         {
             _db = db;
         }
+
+        /// <summary>
+        /// Retrieves a list of CustomerResponseDTO of enabled customers
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<CustomerResponseDTO>> GetAllAsync()
         {
             var customers = await _db.Customers.
@@ -24,6 +29,13 @@ namespace manufacture_practice.Services
                     .ToListAsync();
             return customers.Select(ToResponse).ToList();
         }
+
+        /// <summary>
+        /// Retrieves the customer if its id exists
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
         public async Task<CustomerResponseDTO> GetByIdAsync(int id)
         {
             var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Id == id);
@@ -36,6 +48,12 @@ namespace manufacture_practice.Services
             return ToResponse(customer);
         }
 
+        /// <summary>
+        /// Creates a new customer if it does not already exists
+        /// </summary>
+        /// <param name="customer"></param>
+        /// <returns></returns>
+        /// <exception cref="ConflictException"></exception>
         public async Task<CustomerResponseDTO> CreateAsync(CustomerRequestDTO customer)
         {
             var customerAlreadyExist = await _db.Customers
@@ -51,6 +69,14 @@ namespace manufacture_practice.Services
 
             return ToResponse(newCustomer);
         }
+
+        /// <summary>
+        /// Updates the information of a customer if its id exists
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="customer"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
         public async Task<CustomerResponseDTO> UpdateAsync(int id, CustomerRequestDTO customer)
         {
             Customer customerDB = await _db.Customers.FirstOrDefaultAsync(c=>c.Id == id);
@@ -65,6 +91,13 @@ namespace manufacture_practice.Services
 
             return ToResponse(customerDB);
         }
+
+        /// <summary>
+        /// Soft delete. Turn enabled to 'false' if the customer id exists.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
         public async Task<bool> Delete(int id)
         {
             var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Id == id);
@@ -80,6 +113,11 @@ namespace manufacture_practice.Services
             return true;
         }
 
+        /// <summary>
+        /// Map from Customer to CustomerResponseDTO
+        /// </summary>
+        /// <param name="customer"></param>
+        /// <returns></returns>
         private CustomerResponseDTO ToResponse(Customer customer)
                      => new (customer.Id, customer.Name, customer.CustomerCode, customer.Enabled);
 
