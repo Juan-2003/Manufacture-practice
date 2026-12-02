@@ -93,7 +93,7 @@ namespace manufacture_practice.Services
                 throw new NotFoundException($"Wip with id: {id} not found");
             }
 
-            _db.Remove(wip);
+            wip.Enabled = false;
             await _db.SaveChangesAsync();   
 
             return true;

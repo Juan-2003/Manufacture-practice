@@ -74,7 +74,7 @@ namespace manufacture_practice.Services
                 throw new NotFoundException($"Customer with id: {id} not found");
             }
 
-            _db.Remove(customer);
+            customer.Enabled = false;
             await _db.SaveChangesAsync();   
 
             return true;
