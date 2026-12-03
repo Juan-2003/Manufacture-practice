@@ -4,7 +4,7 @@ using manufacture_practice.Model.Interfaces;
 using manufacture_practice.Model.DTO.Customer;
 using manufacture_practice.Model.DTO.RawMaterial;
 
-namespace MyApp.Namespace
+namespace manufacture_practice.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

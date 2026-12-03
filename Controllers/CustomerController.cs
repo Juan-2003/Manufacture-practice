@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using manufacture_practice.Model.Interfaces;
 using manufacture_practice.Model.DTO.Customer;
 
-namespace MyApp.Namespace
+namespace manufacture_practice.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

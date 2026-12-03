@@ -2,7 +2,7 @@ using manufacture_practice.Model.DTO.RawMaterial;
 using manufacture_practice.Model.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MyApp.Namespace
+namespace manufacture_practice.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -21,10 +21,10 @@ namespace MyApp.Namespace
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetMaterialsByWipId([FromRoute] int id)
+        [HttpGet("{wipId}")]
+        public async Task<IActionResult> GetMaterialsByWipId([FromRoute] int wipId)
         {
-            return Ok(await _wipRawMaterialService.GetMaterialsByWipId(id));
+            return Ok(await _wipRawMaterialService.GetMaterialsByWipId(wipId));
         }
 
         /// <summary>
