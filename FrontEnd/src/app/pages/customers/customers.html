@@ -1,0 +1,10 @@
+<div>
+    <data-table
+        [title] = "'Customers'"
+        [columns]="columns"
+        [data]="data"
+        (add) = "handleAdd()"
+        (update) = "handleUpdate()"
+        (delete) = "handleDelete($event)"
+    ></data-table>
+</div>>
