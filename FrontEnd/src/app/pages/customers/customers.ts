@@ -63,7 +63,7 @@ export class Customers {
     console.log("Recibido: ", customer);
     this.customerService.create(customer).subscribe({
       next: (response) => {
-        console.log("Cliente creado: ", response);
+        this.data = [...this.data, response];
       },
       error: (err) => {
         console.log("Unexpected error deleting customer with id:" + customer.id);
