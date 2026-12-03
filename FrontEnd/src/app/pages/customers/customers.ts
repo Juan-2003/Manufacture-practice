@@ -1,14 +1,8 @@
 import { Component } from '@angular/core';
 import { DataTable } from '../../components/data-table/data-table';
 import { CustomerService } from '../../services/customer.service';
+import { Customer } from '../../models/customer.model';
 
-export interface Customer {
-  id: number;
-  name: string;
-  customerCode: string;
-  updated?: string;
-  updatedBy?: string;
-}
 
 @Component({
   selector: 'app-customers',

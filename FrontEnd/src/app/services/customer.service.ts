@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { Customer } from "../pages/customers/customers";
+import { Customer } from "../models/customer.model";
 
 @Injectable({
     providedIn: 'root'
@@ -19,4 +19,6 @@ export class CustomerService{
     delete(id:number): Observable<any[]>{
         return this.http.delete<any[]>(this.apiUrl + "/" + id);
     }
+
+
 }
