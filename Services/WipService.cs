@@ -29,7 +29,7 @@ namespace manufacture_practice.Services
                     Where(w => w.Enabled)
                     .ToListAsync();
                 
-            return wips.Select(ToResponse).ToList();
+            return wips.Select(w => w.ToResponse()).ToList();
         }
 
         /// <summary>
@@ -49,7 +49,7 @@ namespace manufacture_practice.Services
                 throw new NotFoundException($"Wip with id: {id} not found");
             }
 
-            return ToResponse(wip);
+            return wip.ToResponse();
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace manufacture_practice.Services
             _db.Wips.Add(newWip);
             await _db.SaveChangesAsync();
 
-            return ToResponse(newWip);
+            return newWip.ToResponse();
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace manufacture_practice.Services
             wipDB.Update(wip);
             await _db.SaveChangesAsync();
 
-            return ToResponse(wipDB);
+            return wipDB.ToResponse();
         }
 
         /// <summary>
@@ -133,57 +133,5 @@ namespace manufacture_practice.Services
 
             return true;
         }
-
-        /// <summary>
-        /// Maps from wip to WipResponseDTO
-        /// </summary>
-        /// <param name="wip"></param>
-        /// <returns></returns>
-       private WipResponseDTO ToResponse(Wip wip) =>
-        new(
-            wip.Id,
-            wip.SerialNumber,
-            wip.WorkOrder,
-            wip.CustomerId,
-            wip.PartNumber,
-            wip.Operation,
-            wip.Status,
-            wip.Enabled,
-            wip.Updated.ToString("yyyy-MM-dd HH:mm:ss"),
-            wip.UpdatedBy,
-            ToResponse(wip.Customer)
-        );
-
-        /// <summary>
-        /// Maps from Wip and Customer to WipResponseDTO
-        /// </summary>
-        /// <param name="wip"></param>
-        /// <param name="customer"></param>
-        /// <returns></returns>
-        private WipResponseDTO ToResponse(Wip wip, Customer customer) =>
-        new(
-            wip.Id,
-            wip.SerialNumber,
-            wip.WorkOrder,
-            wip.CustomerId,
-            wip.PartNumber,
-            wip.Operation,
-            wip.Status,
-            wip.Enabled,
-            wip.Updated.ToString("yyyy-MM-dd HH:mm:ss"),
-            wip.UpdatedBy,
-            ToResponse(customer)
-        );
-
-        /// <summary>
-        /// Maps from Customer to CustomerResponseDTO
-        /// </summary>
-        /// <param name="customer"></param>
-        /// <returns></returns>
-
-         private CustomerResponseDTO ToResponse(Customer customer)
-                     => new (customer.Id, customer.Name, customer.CustomerCode, customer.Enabled);
-
-       
     }
 }

@@ -46,6 +46,21 @@ namespace manufacture_practice.Model.Entities
             Updated = DateTime.UtcNow;
             UpdatedBy = wip.UpdatedBy;
         }
+
+        public WipResponseDTO ToResponse() =>
+        new(
+            Id,
+            SerialNumber,
+            WorkOrder,
+            CustomerId,
+            PartNumber,
+            Operation,
+            Status,
+            Enabled,
+            Updated.ToString("yyyy-MM-dd HH:mm:ss"),
+            UpdatedBy,
+            Customer.ToResponse()
+        );
         
     }
 }
