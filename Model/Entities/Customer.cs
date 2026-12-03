@@ -30,5 +30,8 @@ namespace manufacture_practice.Model.Entities
             Updated = DateTime.UtcNow;
             UpdatedBy = customer.UpdatedBy;
         }
+
+        public CustomerResponseDTO ToResponse()
+            => new (Id, Name, CustomerCode, Enabled);
     }
 }

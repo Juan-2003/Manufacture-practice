@@ -27,7 +27,7 @@ namespace manufacture_practice.Services
             var customers = await _db.Customers.
                     Where(c => c.Enabled)
                     .ToListAsync();
-            return customers.Select(ToResponse).ToList();
+            return customers.Select(c => c.ToResponse()).ToList();
         }
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace manufacture_practice.Services
                 throw new NotFoundException($"Customer with id: {id} not found");
             }
 
-            return ToResponse(customer);
+            return customer.ToResponse();
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace manufacture_practice.Services
             _db.Customers.Add(newCustomer);
             await _db.SaveChangesAsync();
 
-            return ToResponse(newCustomer);
+            return newCustomer.ToResponse();
         }
 
         /// <summary>
@@ -89,7 +89,7 @@ namespace manufacture_practice.Services
             customerDB.Update(customer);
             await _db.SaveChangesAsync();
 
-            return ToResponse(customerDB);
+            return customerDB.ToResponse();
         }
 
         /// <summary>
@@ -112,15 +112,5 @@ namespace manufacture_practice.Services
 
             return true;
         }
-
-        /// <summary>
-        /// Map from Customer to CustomerResponseDTO
-        /// </summary>
-        /// <param name="customer"></param>
-        /// <returns></returns>
-        private CustomerResponseDTO ToResponse(Customer customer)
-                     => new (customer.Id, customer.Name, customer.CustomerCode, customer.Enabled);
-
-       
     }
 }
