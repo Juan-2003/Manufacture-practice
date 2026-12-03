@@ -1,0 +1,9 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    @for(field of fields; track field.name){
+        <div>
+            <label>{{field.label}}</label>
+            <input [type]="field.type" [formControlName]="field.name">
+        </div>
+    }
+    <button type="submit" >Save</button>
+</form>
