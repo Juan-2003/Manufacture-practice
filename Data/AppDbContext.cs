@@ -11,6 +11,7 @@ namespace manufacture_practice.Data
         public DbSet<Customer> Customers {get;set;}
         public DbSet<Wip> Wips {get;set;}
         public DbSet<RawMaterial> RawMaterials {get;set;}
+        public DbSet<WipRawMaterial> WipRawMaterials {get;set;}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
