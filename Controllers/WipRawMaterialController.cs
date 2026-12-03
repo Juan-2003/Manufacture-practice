@@ -29,9 +29,24 @@ namespace MyApp.Namespace
         }
        
         [HttpPut]
-        public async Task<IActionResult> UpdatedMaterialQuantity(WipRawMaterialRequestDTO request)
+        public async Task<IActionResult> UpdatedMaterialQuantity(WipRawMaterialRequestDTO assignRequest)
         {
             throw new NotImplementedException();
+            
+        }
+
+        /// <summary>
+        /// Delete the record from wip_raw_material table and reassign Raw Material OnHandQty
+        /// </summary>
+        /// <param name="wipId"></param>
+        /// <param name="rawMaterialId"></param>
+        /// <param name="updatedBy"></param>
+        /// <returns></returns>
+        [HttpDelete]
+        public async Task<IActionResult> RemoveMaterialFromWip([FromQuery] int wipId, [FromQuery] int rawMaterialId, [FromQuery] string updatedBy)
+        {
+            await _wipRawMaterialService.RemoveMaterialFromWip(wipId, rawMaterialId, updatedBy);
+            return NoContent();
             
         }
        

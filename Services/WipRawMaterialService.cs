@@ -60,6 +60,34 @@ namespace manufacture_practice.Services
         }
 
         /// <summary>
+        /// Removes a raw material assignment from a Wip and returns the quantity to the inventory.
+        /// </summary>
+        /// <param name="wipId"></param>
+        /// <param name="rawMaterialId"></param>
+        /// <param name="updatedBy"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
+        public async Task RemoveMaterialFromWip(int wipId, int rawMaterialId, string updatedBy)
+        {
+            var assignment = await _db.WipRawMaterials
+                .Include(a => a.RawMaterial)
+                .FirstOrDefaultAsync(a => a.WipId == wipId && a.RawMaterialId == rawMaterialId);
+
+            if(assignment == null)
+            {
+                throw new NotFoundException($"Raw material is not assigned with this Wip");
+            }
+
+            assignment.RawMaterial.OnHandQty += assignment.QuantityUsed;
+            assignment.RawMaterial.Updated = DateTime.UtcNow;
+            assignment.RawMaterial.UpdatedBy = updatedBy;
+
+            _db.WipRawMaterials.Remove(assignment);
+            await _db.SaveChangesAsync();
+            
+        }
+
+        /// <summary>
         /// Validates that the Wip and the raw material exist and are enabled.
         /// </summary>
         /// <param name="assignRequest"></param>
