@@ -4,11 +4,12 @@
         [columns]="columns"
         [data]="data"
         (add) = "handleAdd()"
-        (update) = "handleUpdate()"
+        (update) = "handleUpdate($event)"
         (delete) = "handleDelete($event)"
     ></data-table>
     <dynamic-form 
         [fields]="formFields"
         (save) = "handleSave($event)"
+        [initialValue]="selectedCustomer"
         ></dynamic-form>
 </div>

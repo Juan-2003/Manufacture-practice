@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { DataTable } from '../../components/data-table/data-table';
 import { CustomerService } from '../../services/customer.service';
 import { Customer } from '../../models/customer.model';
@@ -14,6 +14,8 @@ import { DynamicForm } from '../../components/dynamic-form/dynamic-form';
 })
 export class Customers {
   data : Customer[] = [];
+  selectedCustomer : Customer | null = null;
+  @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
 
   constructor(private customerService: CustomerService){}
 
@@ -44,13 +46,12 @@ export class Customers {
   public handleAdd(){
     console.log("Customer maneja Add");
   }
-  public handleUpdate(){
-    console.log("Customer maneja Update");
+  public handleUpdate(customer:Customer){
+    this.selectedCustomer = customer;
   }
   public handleDelete(customer:Customer){
     this.customerService.delete(customer.id).subscribe({
       next: () => {
-        console.log('Cliente eliminado:', customer.id);
         this.data = this.data.filter(item => item.id !== customer.id);
       },
       error: (err) => {
@@ -59,14 +60,38 @@ export class Customers {
     })
   }
   
-  public handleSave(customer:any){
-    console.log("Recibido: ", customer);
+  public handleSave(customer:Customer){
+    if(this.selectedCustomer){
+      this.updateCustomer(customer);
+    }
+    else{
+      this.createCustomer(customer);
+    }
+  }
+
+  private createCustomer(customer : Customer){
     this.customerService.create(customer).subscribe({
       next: (response) => {
         this.data = [...this.data, response];
       },
       error: (err) => {
         console.log("Unexpected error deleting customer with id:" + customer.id);
+      }
+    })
+  }
+
+  private updateCustomer(customer:Customer){
+    const id = this.selectedCustomer!.id;
+    this.customerService.update(id, customer).subscribe({
+      next: (response) =>{
+        this.data = this.data.map(item =>
+          item.id === id ? { ...item, ...customer } : item
+        );
+        this.selectedCustomer = null;
+        this.dynamicForm.reset();
+      },
+      error: (err) => {
+        console.log("Unexpected error udpating customer with id:" + customer.id);
       }
     })
   }
