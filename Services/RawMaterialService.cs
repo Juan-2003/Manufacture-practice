@@ -26,7 +26,7 @@ namespace manufacture_practice.Services
                         Where(r => r.Enabled)
                         .ToListAsync();
                 
-            return rawsMaterials.Select(ToResponse).ToList();
+            return rawsMaterials.Select(r => r.ToResponse()).ToList();
         }
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace manufacture_practice.Services
                 throw new NotFoundException($"Wip with id: {id} not found");
             }
 
-            return ToResponse(rawMaterial);
+            return rawMaterial.ToResponse();
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace manufacture_practice.Services
             _db.Add(newRaw);
             await _db.SaveChangesAsync();
 
-            return ToResponse(newRaw);
+            return newRaw.ToResponse();
         }
 
         /// <summary>
@@ -89,7 +89,7 @@ namespace manufacture_practice.Services
             rawDB.Update(raw);
             await _db.SaveChangesAsync();
 
-            return ToResponse(rawDB);
+            return rawDB.ToResponse();
         }
 
         /// <summary>
@@ -111,21 +111,5 @@ namespace manufacture_practice.Services
             await _db.SaveChangesAsync();
             return true;
         }
-
-        /// <summary>
-        /// Maps from RawMaterial to RawMaterialResponseDTO
-        /// </summary>
-        /// <param name="rawMaterial"></param>
-        /// <returns></returns>
-        private static RawMaterialResponseDTO ToResponse(RawMaterial rawMaterial) =>
-            new(
-                rawMaterial.Id,
-                rawMaterial.PartNumber,
-                rawMaterial.Description,
-                rawMaterial.OnHandQty,
-                rawMaterial.UnitOfMeasure,
-                rawMaterial.Enabled,
-                rawMaterial.UpdatedBy
-            );
     }
 }

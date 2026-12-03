@@ -36,5 +36,16 @@ namespace manufacture_practice.Model.Entities
             Updated = DateTime.UtcNow;
             UpdatedBy = rawMaterial.UpdatedBy;
         }
+
+        public RawMaterialResponseDTO ToResponse() =>
+            new(
+                Id,
+                PartNumber,
+                Description,
+                OnHandQty,
+                UnitOfMeasure,
+                Enabled,
+                UpdatedBy
+            );
     }
 }
