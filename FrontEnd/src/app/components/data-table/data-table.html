@@ -1,0 +1,28 @@
+<div>
+    <h1>{{title}}</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                @for (col of columns; track col.field){
+                    <th>{{col.header}}</th>
+                }
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (item of data; track $index) {
+                <tr>
+                    @for (col of columns; track col.field) {
+                        <td>{{item[col.field] }}</td>
+                    }
+                    <td>
+                        <button (click)="onUpdate(item)">Update</button>
+                        <button (click)="onDelete(item)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <button (click)="onAdd()">Add</button>
+    </table>
+</div>
