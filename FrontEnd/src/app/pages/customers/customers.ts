@@ -16,6 +16,7 @@ export class Customers {
   data : Customer[] = [];
   selectedCustomer : Customer | null = null;
   @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
+  showForm : boolean = false;
 
   constructor(private customerService: CustomerService){}
 
@@ -44,9 +45,10 @@ export class Customers {
   ]
 
   public handleAdd(){
-    console.log("Customer maneja Add");
+    this.showForm = true;
   }
   public handleUpdate(customer:Customer){
+    this.showForm = true;
     this.selectedCustomer = customer;
   }
   public handleDelete(customer:Customer){
@@ -61,6 +63,7 @@ export class Customers {
   }
   
   public handleSave(customer:Customer){
+    this.showForm = false;
     if(this.selectedCustomer){
       this.updateCustomer(customer);
     }

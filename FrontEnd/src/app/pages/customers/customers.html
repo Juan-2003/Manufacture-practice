@@ -7,9 +7,12 @@
         (update) = "handleUpdate($event)"
         (delete) = "handleDelete($event)"
     ></data-table>
-    <dynamic-form 
-        [fields]="formFields"
-        (save) = "handleSave($event)"
-        [initialValue]="selectedCustomer"
-        ></dynamic-form>
+    
+    @if (showForm){
+        <dynamic-form 
+            [fields]="formFields"
+            (save) = "handleSave($event)"
+            [initialValue]="selectedCustomer"
+            ></dynamic-form>
+    }
 </div>
