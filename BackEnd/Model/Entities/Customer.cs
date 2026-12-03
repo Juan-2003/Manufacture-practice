@@ -17,7 +17,7 @@ namespace manufacture_practice.Model.Entities
         {
             Name = customer.Name;
             CustomerCode = customer.CustomerCode;
-            Enabled = customer.Enabled;
+            Enabled = true;
             Updated = DateTime.UtcNow;
             UpdatedBy = customer.UpdatedBy;
         }
