@@ -13,7 +13,7 @@ export class DataTable {
     @Input() data : any[] = [];
 
     @Output() add = new EventEmitter<void>();
-    @Output() update = new EventEmitter<void>();
+    @Output() update = new EventEmitter<any>();
     @Output() delete = new EventEmitter<any>();
 
     public onAdd(){
