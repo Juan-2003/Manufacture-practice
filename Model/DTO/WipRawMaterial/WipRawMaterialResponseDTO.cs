@@ -1,8 +1,10 @@
+using manufacture_practice.Model.DTO.Wip;
+
 namespace manufacture_practice.Model.DTO.RawMaterial
 {
     public record WipRawMaterialResponseDTO(
-        int WipId,
-        int RawMaterialId,
+        WipResponseDTO Wip,
+        RawMaterialResponseDTO RawMaterial,
         int QuantityUsed,
         string UpdatedBy,
         DateTime Updated
