@@ -16,10 +16,10 @@ namespace MyApp.Namespace
             _wipRawMaterialService = wipRawMaterialService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetMaterialsByWipId(int id)
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetMaterialsByWipId([FromRoute] int id)
         {
-            throw new NotImplementedException();
+            return Ok(await _wipRawMaterialService.GetMaterialsByWipId(id));
         }
 
         [HttpPost]

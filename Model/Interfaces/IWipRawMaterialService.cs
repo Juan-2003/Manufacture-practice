@@ -7,5 +7,6 @@ namespace manufacture_practice.Model.Interfaces
     public interface IWipRawMaterialService
     {
         Task<WipRawMaterialResponseDTO> AssignMaterialToWip(WipRawMaterialRequestDTO assignRequest);
+        Task<List<WipRawMaterialResponseDTO>> GetMaterialsByWipId(int id);
     }
 }

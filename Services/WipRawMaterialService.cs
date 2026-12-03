@@ -15,6 +15,24 @@ namespace manufacture_practice.Services
         {
             _db = db;
         }
+        
+        public async Task<List<WipRawMaterialResponseDTO>> GetMaterialsByWipId(int id)
+        {
+            bool wipExist = await _db.Wips.AnyAsync(w => w.Id == id && w.Enabled);
+
+            if (!wipExist)
+            {
+                throw new NotFoundException($"Wip record with id: {id} does not exist or it is not enabled");
+            }
+
+             var assignments = await _db.WipRawMaterials
+                .Include(x => x.Wip).ThenInclude(x => x.Customer)
+                .Include(x => x.RawMaterial)
+                .Where(x => x.WipId == id)
+                .ToListAsync();
+
+            return assignments.Select(a => a.ToResponse()).ToList();
+        }
 
         /// <summary>
         /// Assigns a raw material to a Wip, deducts the quantity used from the inventory and saves the assignment. 
@@ -38,7 +56,7 @@ namespace manufacture_practice.Services
             _db.WipRawMaterials.Add(newWipRawMaterial);
             await _db.SaveChangesAsync();
 
-            return ToResponse(newWipRawMaterial);
+            return newWipRawMaterial.ToResponse();
         }
 
         /// <summary>
@@ -103,7 +121,6 @@ namespace manufacture_practice.Services
             rawMaterial.UpdatedBy = assignRequest.UpdatedBy;
         }
 
-        private static WipRawMaterialResponseDTO ToResponse(WipRawMaterial wipRawMaterial) =>
-            new(wipRawMaterial.WipId, wipRawMaterial.RawMaterialId, wipRawMaterial.QuantityUsed, wipRawMaterial.UpdatedBy, wipRawMaterial.Updated);
+        
     }
 }
