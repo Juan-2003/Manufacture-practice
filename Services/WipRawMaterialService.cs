@@ -16,6 +16,12 @@ namespace manufacture_practice.Services
             _db = db;
         }
         
+        /// <summary>
+        /// Retrieves all the materials associated with a Wip if the assignments exist
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="NotFoundException"></exception>
         public async Task<List<WipRawMaterialResponseDTO>> GetMaterialsByWipId(int id)
         {
             bool wipExist = await _db.Wips.AnyAsync(w => w.Id == id && w.Enabled);
@@ -47,16 +53,69 @@ namespace manufacture_practice.Services
                 throw new ConflictException("The quantity used must be greater than 0");
             }
 
-            await ValidateEntitiesIdExist(assignRequest);
+            var (wip, rawMaterial) = await ValidateEntitiesIdExist(assignRequest);
             await ValidateEntityIsNotAlreadyAssigned(assignRequest);
             await DeductInventory(assignRequest);
             
 
-            WipRawMaterial newWipRawMaterial = new WipRawMaterial(assignRequest);
+            WipRawMaterial newWipRawMaterial = new WipRawMaterial(assignRequest)
+            {
+                Wip = wip,
+                RawMaterial = rawMaterial
+            };
+
             _db.WipRawMaterials.Add(newWipRawMaterial);
             await _db.SaveChangesAsync();
 
             return newWipRawMaterial.ToResponse();
+        }
+
+        /// <summary>
+        /// Updates the quantity of a raw material assigned to a Wip, adjusting the inventory by the difference with the previous quantity.
+        /// </summary>
+        /// <param name="reassignRequest"></param>
+        /// <returns></returns>
+        /// <exception cref="ConflictException"></exception>
+        /// <exception cref="NotFoundException"></exception>
+        public async Task<WipRawMaterialResponseDTO> UpdatedMaterialQuantity(WipRawMaterialRequestDTO reassignRequest)
+        {
+            if(reassignRequest.QuantityUsed <= 0)
+            {
+                throw new ConflictException("The quantity used must be greater than 0");
+            }
+
+            await ValidateEntitiesIdExist(reassignRequest);
+
+            var assignment = await _db.WipRawMaterials
+                .Include(a => a.RawMaterial)
+                .FirstOrDefaultAsync(a => a.WipId == reassignRequest.WipId && a.RawMaterialId == reassignRequest.RawMaterialId);
+
+            if(assignment == null)
+            {
+                throw new NotFoundException($"Raw material is not assigned with this Wip");
+            }
+
+            int difference = reassignRequest.QuantityUsed - assignment.QuantityUsed;
+
+            if(difference > assignment.RawMaterial.OnHandQty)
+            {
+                throw new ConflictException(
+                    $"Insufficient inventory. Available: {assignment.RawMaterial.OnHandQty}, additional needed: {difference}");
+            }
+
+            assignment.RawMaterial.OnHandQty -= difference;
+            assignment.QuantityUsed = reassignRequest.QuantityUsed;
+
+            assignment.Updated = DateTime.UtcNow;
+            assignment.UpdatedBy = reassignRequest.UpdatedBy;
+
+            assignment.RawMaterial.Updated = DateTime.UtcNow;
+            assignment.RawMaterial.UpdatedBy = reassignRequest.UpdatedBy;
+
+            await _db.SaveChangesAsync();
+
+            return assignment.ToResponse();
+
         }
 
         /// <summary>
@@ -69,6 +128,7 @@ namespace manufacture_practice.Services
         /// <exception cref="NotFoundException"></exception>
         public async Task RemoveMaterialFromWip(int wipId, int rawMaterialId, string updatedBy)
         {
+
             var assignment = await _db.WipRawMaterials
                 .Include(a => a.RawMaterial)
                 .FirstOrDefaultAsync(a => a.WipId == wipId && a.RawMaterialId == rawMaterialId);
@@ -93,22 +153,17 @@ namespace manufacture_practice.Services
         /// <param name="assignRequest"></param>
         /// <returns></returns>
         /// <exception cref="NotFoundException"></exception>
-        private async Task ValidateEntitiesIdExist(WipRawMaterialRequestDTO assignRequest)
+        private async Task<(Wip, RawMaterial)> ValidateEntitiesIdExist(WipRawMaterialRequestDTO assignRequest)
         {
-             bool wipExist = await _db.Wips
-                .AnyAsync(w => w.Id  == assignRequest.WipId && w.Enabled);
-            bool rawMaterialExist = await _db.RawMaterials
-                .AnyAsync(r => r.Id == assignRequest.RawMaterialId && r.Enabled);
+            var wip = await _db.Wips
+                .Include(w => w.Customer)
+                .FirstOrDefaultAsync(w => w.Id == assignRequest.WipId)
+                ?? throw new NotFoundException($"Wip {assignRequest.WipId} not found");
 
-            if (!wipExist)
-            {
-                throw new NotFoundException($"Wip record with id: {assignRequest.WipId} does not exist or it is not enabled");
-            }
+            var rawMaterial = await _db.RawMaterials.FindAsync(assignRequest.RawMaterialId)
+                ?? throw new NotFoundException($"RawMaterial {assignRequest.RawMaterialId} not found");
 
-            if (!rawMaterialExist)
-            {
-                throw new NotFoundException($"Raw Material record with id: {assignRequest.RawMaterialId} does not exist or it is not enabled");
-            }
+            return (wip, rawMaterial);
         }
 
         /// <summary>

@@ -8,6 +8,7 @@ namespace manufacture_practice.Model.Interfaces
     {
         Task<WipRawMaterialResponseDTO> AssignMaterialToWip(WipRawMaterialRequestDTO assignRequest);
         Task<List<WipRawMaterialResponseDTO>> GetMaterialsByWipId(int id);
+        Task<WipRawMaterialResponseDTO> UpdatedMaterialQuantity(WipRawMaterialRequestDTO assignRequest);
         Task RemoveMaterialFromWip(int wipId, int rawMaterialId, string updatedBy);
     }
 }

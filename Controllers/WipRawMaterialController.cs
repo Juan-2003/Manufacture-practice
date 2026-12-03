@@ -16,22 +16,37 @@ namespace MyApp.Namespace
             _wipRawMaterialService = wipRawMaterialService;
         }
 
+        /// <summary>
+        /// Retrieves all the materials associated with a Wip
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpGet("{id}")]
         public async Task<IActionResult> GetMaterialsByWipId([FromRoute] int id)
         {
             return Ok(await _wipRawMaterialService.GetMaterialsByWipId(id));
         }
 
+        /// <summary>
+        /// Assigns a raw material to a Wip
+        /// </summary>
+        /// <param name="assignRequest"></param>
+        /// <returns></returns>
         [HttpPost]
         public async Task<IActionResult> AssignMaterialToWip(WipRawMaterialRequestDTO assignRequest)
         {
             return Ok(await _wipRawMaterialService.AssignMaterialToWip(assignRequest));
         }
-       
+
+        /// <summary>
+        /// Updates the quantity of a raw material assigned to a Wip
+        /// </summary>
+        /// <param name="reassignRequest"></param>
+        /// <returns></returns>
         [HttpPut]
-        public async Task<IActionResult> UpdatedMaterialQuantity(WipRawMaterialRequestDTO assignRequest)
+        public async Task<IActionResult> UpdatedMaterialQuantity(WipRawMaterialRequestDTO reassignRequest)
         {
-            throw new NotImplementedException();
+            return Ok(await _wipRawMaterialService.UpdatedMaterialQuantity(reassignRequest));
             
         }
 
