@@ -6,7 +6,7 @@ using manufacture_practice.Model.Enums;
 namespace manufacture_practice.Model.Entities
 {
     [Table("wip")]
-    public class Wip : AuditableEntity
+    public class Wip : AuditableSoftDeleteEntity
     {
         [Key]
         public int Id {get;set;}

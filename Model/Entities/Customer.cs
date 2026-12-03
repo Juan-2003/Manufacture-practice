@@ -5,7 +5,7 @@ using manufacture_practice.Model.DTO.Customer;
 namespace manufacture_practice.Model.Entities
 {
     [Table("customer")]
-    public class Customer : AuditableEntity
+    public class Customer : AuditableSoftDeleteEntity
     {
         [Key]
         public int Id {get;set;}

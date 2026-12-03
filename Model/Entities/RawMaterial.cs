@@ -5,7 +5,7 @@ using manufacture_practice.Model.Enums;
 namespace manufacture_practice.Model.Entities
 {
     [Table("raw_material")]
-    public class RawMaterial : AuditableEntity
+    public class RawMaterial : AuditableSoftDeleteEntity
     {
         [Key]
         public int Id {get;set;}
