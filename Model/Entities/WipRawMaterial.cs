@@ -29,6 +29,14 @@ namespace manufacture_practice.Model.Entities
             Updated = DateTime.UtcNow;
         }
 
+        public  WipRawMaterialResponseDTO ToResponse() =>
+            new(
+                Wip.ToResponse(),
+                RawMaterial.ToResponse(),
+                QuantityUsed,
+                UpdatedBy,
+                Updated);
+
         
     }
 }
