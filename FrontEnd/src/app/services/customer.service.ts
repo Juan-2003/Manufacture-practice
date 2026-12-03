@@ -20,6 +20,10 @@ export class CustomerService{
         return this.http.post<Customer>(this.apiUrl + "/CreateCustomer", customer)
     }
     
+    update(id : number, customer : Customer) : Observable<Customer>{
+        return this.http.put<Customer>(this.apiUrl + "/" + id, customer)
+    }
+    
     delete(id:number): Observable<any[]>{
         return this.http.delete<any[]>(this.apiUrl + "/" + id);
     }
