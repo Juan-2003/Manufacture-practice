@@ -20,6 +20,10 @@ export class DynamicForm implements OnInit, OnChanges{
             const validators = field.required ? [Validators.required] : [];
             this.form.addControl(field.name, new FormControl('', validators))
         }
+
+        if(this.initialValue){
+            this.form.patchValue(this.initialValue);
+        }
     }
 
     ngOnChanges(): void{
