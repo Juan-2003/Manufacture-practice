@@ -35,7 +35,8 @@ namespace manufacture_practice.Model.Entities
                 RawMaterial.ToResponse(),
                 QuantityUsed,
                 UpdatedBy,
-                Updated);
+                DateOnly.FromDateTime(Updated)
+            );
 
         
     }
