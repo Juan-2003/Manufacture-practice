@@ -17,6 +17,16 @@ namespace manufacture_practice.Controllers
         }
 
         /// <summary>
+        /// Retrieves all the records of wip_raw_materials table
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("getAllWipRawMaterials")]
+        public async Task<IActionResult> GetAllWipRawMaterials()
+        {
+            return Ok(await _wipRawMaterialService.GetAllWipRawMaterials());
+        }
+
+        /// <summary>
         /// Retrieves all the materials associated with a Wip
         /// </summary>
         /// <param name="id"></param>

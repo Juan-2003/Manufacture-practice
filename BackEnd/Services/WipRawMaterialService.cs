@@ -15,6 +15,19 @@ namespace manufacture_practice.Services
         {
             _db = db;
         }
+
+        /// <summary>
+        /// Retrieves a list of WipRawMaterialResponseDTO of enabled wip raw materials
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<WipRawMaterialResponseDTO>> GetAllWipRawMaterials()
+        {
+            var wipRawMaterials = await _db.WipRawMaterials
+                .Include(w => w.Wip).ThenInclude(wip => wip.Customer)
+                .Include(w => w.RawMaterial)
+                .ToListAsync();
+            return wipRawMaterials.Select(c => c.ToResponse()).ToList();
+        }
         
         /// <summary>
         /// Retrieves all the materials associated with a Wip if the assignments exist
