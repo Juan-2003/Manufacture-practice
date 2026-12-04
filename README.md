@@ -64,3 +64,4 @@ El script es `DB_creation.sql` (raíz del repo).
 - **Iconos:** reemplazar los botones de texto (Add, Update, Delete) por iconos en la tabla.
 - **Wip Raw Materials:** al editar una asignación, bloquear los selects de Wip y Raw Material para que solo se pueda modificar la cantidad, ya que esos dos campos forman la llave de la tabla.
 - **Usuario actual:** `updated_by` hoy se captura a mano en el formulario. Una mejor opción sería obtenerlo automáticamente a partir del usuario autenticado (login o proveedor de identidad).
+- **Mensajes de error en la interfaz:** Agregar alertas visibles para el usuario cuando falle algo al guardar, ya que de momento solo se muestran en la consola (por ejemplo, datos inválidos, un campo requerido vacío o un conflicto que regrese la API), mostrando el mensaje que manda el back.
