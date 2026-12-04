@@ -22,7 +22,7 @@ namespace manufacture_practice.Model.Entities
             Description = rawMaterial.Description;
             OnHandQty = rawMaterial.OnHandQty;
             UnitOfMeasure = rawMaterial.UnitOfMeasure;
-            Enabled = rawMaterial.Enabled;
+            Enabled = true;
             Updated = DateTime.UtcNow;
             UpdatedBy = rawMaterial.UpdatedBy;
         }
@@ -45,6 +45,7 @@ namespace manufacture_practice.Model.Entities
                 OnHandQty,
                 UnitOfMeasure,
                 Enabled,
+                DateOnly.FromDateTime(Updated),
                 UpdatedBy
             );
     }

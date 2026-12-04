@@ -32,6 +32,6 @@ namespace manufacture_practice.Model.Entities
         }
 
         public CustomerResponseDTO ToResponse()
-            => new (Id, Name, CustomerCode, Enabled);
+            => new (Id, Name, CustomerCode, DateOnly.FromDateTime(Updated), UpdatedBy);
     }
 }

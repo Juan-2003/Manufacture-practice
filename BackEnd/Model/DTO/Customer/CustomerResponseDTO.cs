@@ -4,6 +4,7 @@ namespace manufacture_practice.Model.DTO.Customer
         int Id,
         string Name,
         string CustomerCode,
-        bool Enabled
+        DateOnly Updated,
+        string UpdatedBy
     );
 }

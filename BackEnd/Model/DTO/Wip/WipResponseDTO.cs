@@ -12,7 +12,7 @@ namespace manufacture_practice.Model.DTO.Wip
         Operation Operation,
         Status Status,
         bool Enabled,
-        string Updated,
+        DateOnly Updated,
         string UpdatedBy,
         CustomerResponseDTO Customer
     );

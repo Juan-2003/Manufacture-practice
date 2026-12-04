@@ -57,7 +57,7 @@ namespace manufacture_practice.Model.Entities
             Operation,
             Status,
             Enabled,
-            Updated.ToString("yyyy-MM-dd HH:mm:ss"),
+            DateOnly.FromDateTime(Updated),
             UpdatedBy,
             Customer.ToResponse()
         );

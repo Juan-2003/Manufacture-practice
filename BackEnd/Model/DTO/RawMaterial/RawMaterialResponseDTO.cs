@@ -8,6 +8,7 @@ namespace manufacture_practice.Model.DTO.RawMaterial
         int OnHandQty,
         UnitOfMeasure UnitOfMeasure,
         bool Enabled,
+        DateOnly Updated,
         string UpdatedBy
     );
 }
