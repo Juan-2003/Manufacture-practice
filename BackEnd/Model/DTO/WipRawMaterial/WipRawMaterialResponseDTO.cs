@@ -7,6 +7,6 @@ namespace manufacture_practice.Model.DTO.RawMaterial
         RawMaterialResponseDTO RawMaterial,
         int QuantityUsed,
         string UpdatedBy,
-        DateTime Updated
+        DateOnly Updated
     );
 }
