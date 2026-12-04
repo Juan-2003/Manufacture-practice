@@ -107,6 +107,13 @@ namespace manufacture_practice.Services
                 throw new NotFoundException($"Raw Material with id: {id} not found");
             }
 
+            var wipRawMaterial = await _db.WipRawMaterials.Include(r => r.Wip).FirstOrDefaultAsync(r => r.RawMaterialId == id);
+
+            if (wipRawMaterial != null)
+            {
+                throw new ConflictException($"{raw.PartNumber} part number is associated with Wip {wipRawMaterial.Wip.SerialNumber} serial number. Remove this association before deleting it");
+            }
+
             raw.Enabled = false;
             await _db.SaveChangesAsync();
             return true;

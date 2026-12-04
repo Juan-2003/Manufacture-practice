@@ -6,6 +6,7 @@ using manufacture_practice.Model.Interfaces;
 using manufacture_practice.Model.DTO.Wip;
 using manufacture_practice.Model.DTO.Customer;
 using manufacture_practice.Exceptions;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace manufacture_practice.Services
 {
@@ -126,6 +127,13 @@ namespace manufacture_practice.Services
             if(wip == null)
             {
                 throw new NotFoundException($"Wip with id: {id} not found");
+            }
+
+            var wipRawMaterial = await _db.WipRawMaterials.Include(w => w.RawMaterial).FirstOrDefaultAsync(w => w.WipId == id);
+
+            if (wipRawMaterial != null)
+            {
+                throw new ConflictException($"Wip {wip.SerialNumber} serial number is associated with {wipRawMaterial.RawMaterial.PartNumber} part number. Remove this association before deleting it");
             }
 
             wip.Enabled = false;
