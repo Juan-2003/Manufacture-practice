@@ -29,7 +29,6 @@ export class Wips {
   }
 
   columns = [
-    { header: 'Id', field: 'id' },
     { header: 'Serial Number', field: 'serialNumber' },
     { header: 'Work Order', field: 'workOrder' },
     { header: 'Customer', field: 'customer' },

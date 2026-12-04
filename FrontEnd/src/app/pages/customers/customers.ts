@@ -33,7 +33,6 @@ export class Customers {
   }
 
   columns = [
-    { header: 'Id', field: 'id' },
     { header: 'Name', field: 'name' },
     { header: 'CustomerCode', field: 'customerCode'},
     { header: 'Updated By', field: 'updatedBy' },
