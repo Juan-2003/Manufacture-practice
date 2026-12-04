@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using manufacture_practice.Model.DTO.Wip;
 using manufacture_practice.Model.Interfaces;
+using manufacture_practice.Model.Enums;
 
 namespace manufacture_practice.Namespace
 {
@@ -72,6 +73,26 @@ namespace manufacture_practice.Namespace
         {
             var deleted = await _wipService.Delete(id);
             return deleted ? NoContent() : NotFound();
+        }
+
+        /// <summary>
+        /// Retrives all the values of Operation enum
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("getOperationTypes")]
+        public IActionResult GetOperationTypes()
+        {
+            return Ok(Enum.GetNames<Operation>());
+        }
+
+        /// <summary>
+        /// Retrives all the values of Status enum
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("getStatusTypes")]
+        public IActionResult GetStatusTypes()
+        {
+            return Ok(Enum.GetNames<Status>());
         }
     }
 }
