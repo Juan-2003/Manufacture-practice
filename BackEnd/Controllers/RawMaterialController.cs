@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using manufacture_practice.Model.Interfaces;
 using manufacture_practice.Model.DTO.Customer;
 using manufacture_practice.Model.DTO.RawMaterial;
+using manufacture_practice.Model.Enums;
 
 namespace manufacture_practice.Controllers
 {
@@ -73,6 +74,16 @@ namespace manufacture_practice.Controllers
         {
             var deleted = await _rawMaterialService.Delete(id);
             return deleted ? NoContent() : NotFound();
+        }
+
+        /// <summary>
+        /// Retrives all the values of UnitOfMeasure enum
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("getUnitOfMeasureTypes")]
+        public IActionResult GetUnitOfMeasureTypes()
+        {
+            return Ok(Enum.GetNames<UnitOfMeasure>());
         }
     }
 }
