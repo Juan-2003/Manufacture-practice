@@ -4,6 +4,6 @@ export interface RawMaterial {
     description: string;
     onHandQty: number;
     unitOfMeasure: string;
-    updated?: string;
-    updatedBy?: string;
+    updated: string;
+    updatedBy: string;
 }

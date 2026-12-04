@@ -36,8 +36,8 @@ export class Wips {
     { header: 'Part Number', field: 'partNumber' },
     { header: 'Operation', field: 'operation' },
     { header: 'Status', field: 'status' },
-    { header: 'Updated', field: 'updated' },
     { header: 'Updated By', field: 'updatedBy' },
+    { header: 'Updated', field: 'updated' },
   ];
 
   formFields: FormField[] = [

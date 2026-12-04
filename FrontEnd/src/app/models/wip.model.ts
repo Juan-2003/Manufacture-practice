@@ -8,6 +8,6 @@ export interface Wip {
   partNumber : string,
   Operation : string;
   status: string;
-  updated?: string;
-  updatedBy?: string;
+  updated: string;
+  updatedBy: string;
 }
