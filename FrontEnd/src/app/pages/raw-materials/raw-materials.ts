@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { RawMaterialService } from '../../services/raw-material.service';
 import { DataTable } from '../../components/data-table/data-table';
 import { RawMaterial } from '../../models/rawMaterial.model';
@@ -15,11 +15,13 @@ export class RawMaterials {
   data : RawMaterial[] = [];
   showForm : boolean = false;
   selectedRaw :  RawMaterial | null = null;
+  @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
 
   constructor(private rawMaterialService : RawMaterialService){}
 
   ngOnInit() : void{
     this.getAllRawMaterials();
+    this.getUnitOfMeasureTypes();
   }
 
   columns = [
@@ -27,8 +29,8 @@ export class RawMaterials {
     { header: "Description", field: "description" },
     { header: "On Hand Qty", field: "onHandQty" },
     { header: "Unit Of Measure", field: "unitOfMeasure" },
-    { header: "Updated", field: "updated" },
     { header: "Updated By", field: "updatedBy" },
+    { header: "Updated", field: "updated" },
   ];
 
   formFields: FormField[] = [
@@ -46,6 +48,17 @@ export class RawMaterials {
       },
       error: (err) => {
         console.log("Unexpected error getting raw materials list");
+      }
+    })
+  }
+  private getUnitOfMeasureTypes(){
+    this.rawMaterialService.getUnitOfMeasureTypes().subscribe({
+      next : (response) => {
+        this.formFields.find(f => f.name === "unitOfMeasure")!.options =
+          response.map(op => ({ value: op, label: op }))
+      },
+      error: (err) => {
+        console.log("Unexpected error getting unitOfMeasure list");
       }
     })
   }
@@ -71,6 +84,39 @@ export class RawMaterials {
 
   public handleSave(rawMaterial : RawMaterial){
     this.showForm = false;
+    if(this.selectedRaw){
+      this.updateRaw(rawMaterial);
+    }
+    else{
+      this.createRaw(rawMaterial);
+    }
+  }
+
+  private createRaw(rawMaterial : RawMaterial){
+        this.rawMaterialService.create(rawMaterial).subscribe({
+          next: (response) => {
+            this.data = [...this.data, response];
+          },
+          error: (err) => {
+            console.log("Unexpected error deleting customer with id:" + rawMaterial.id);
+          }
+        })
+      }
+    
+  private updateRaw(rawMaterial : RawMaterial){
+    const id = this.selectedRaw!.id;
+    this.rawMaterialService.update(id, rawMaterial).subscribe({
+      next: (response) =>{
+        this.data = this.data.map(item =>
+          item.id === id ? { ...item, ...rawMaterial } : item
+        );
+        this.selectedRaw = null;
+        this.dynamicForm.reset();
+      },
+      error: (err) => {
+        console.log("Unexpected error udpating customer with id:" + rawMaterial.id);
+      }
+    })
   }
 
 
