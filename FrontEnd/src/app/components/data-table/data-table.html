@@ -14,7 +14,7 @@
             @for (item of data; track $index) {
                 <tr>
                     @for (col of columns; track col.field) {
-                        <td>{{item[col.field] }}</td>
+                        <td>{{getValue(item, col.field)}}</td>
                     }
                     <td>
                         <button (click)="onUpdate(item)">Update</button>
@@ -23,6 +23,6 @@
                 </tr>
             }
         </tbody>
-        <button (click)="onAdd()">Add</button>
     </table>
+    <button (click)="onAdd()">Add</button>
 </div>
