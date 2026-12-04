@@ -28,5 +28,9 @@ export class DataTable {
         this.delete.emit(item);
     }
 
+    public getValue(item: any, field: string): any {
+        return field.split('.').reduce((obj, key) => obj?.[key], item);
+    }
+
 
 }
