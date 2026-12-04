@@ -36,6 +36,8 @@ export class Customers {
     { header: 'Id', field: 'id' },
     { header: 'Name', field: 'name' },
     { header: 'CustomerCode', field: 'customerCode'},
+    { header: 'Updated By', field: 'updatedBy' },
+    { header: 'Updated', field: 'updated' },
   ];
 
   formFields: FormField[] = [
