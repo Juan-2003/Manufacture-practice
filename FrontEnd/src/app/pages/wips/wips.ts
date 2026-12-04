@@ -20,14 +20,9 @@ export class Wips {
   constructor(private wipService : WipService){}
 
   ngOnInit():void{
-    this.wipService.getAll().subscribe({
-      next: (response) =>{
-        this.data = response
-      },
-      error: (err) => {
-        console.log("Unexpected error geting customers list");
-      }
-    })
+    this.getAllWips();
+    this.getOperationTypes();
+    this.getStatusTypes();
   }
 
   columns = [
@@ -47,8 +42,8 @@ export class Wips {
       { name: 'workOrder', label: 'Work Order', type: 'text', required: true },
       { name: 'customer', label: 'Customer', type: 'text', required: true },
       { name: 'partNumber', label: 'Part Number', type: 'text', required: true },
-      { name: 'operation', label: 'Operation', type: 'text', required: true },
-      { name: 'status', label: 'Status', type: 'text', required: true },
+      { name: 'operation', label: 'Operation', type: 'select', required: true, options:[] },
+      { name: 'status', label: 'Status', type: 'select', required: true, options:[] },
       { name: 'updatedBy', label: 'Updated By', type: 'text', required: true },
     ]
 
@@ -81,6 +76,43 @@ export class Wips {
       this.createWip(wip);
     }
   }
+
+  private getAllWips(){
+    this.wipService.getAll().subscribe({
+      next: (response) =>{
+        this.data = response
+      },
+      error: (err) => {
+        console.log("Unexpected error getting wips list");
+      }
+    })
+  }
+
+  private getOperationTypes(){
+    this.wipService.getOperationTypes().subscribe({
+      next: (response) => {
+        this.formFields.find(f => f.name === "operation")!.options =
+          response.map(op => ({ value: op, label: op }));
+      },
+      error: (err) => {
+        console.log("Unexpected error getting operations options list");
+      }
+    })
+  }
+
+  private getStatusTypes(){
+    this.wipService.getStatusTypes().subscribe({
+      next: (response) => {
+        this.formFields.find(f => f.name === "status")!.options =
+          response.map(op => ({ value: op, label: op }));
+      },
+      error: (err) => {
+        console.log("Unexpected error getting status options list");
+      }
+    })
+  }
+
+
 
   private createWip(wip : Wip){
       this.wipService.create(wip).subscribe({
