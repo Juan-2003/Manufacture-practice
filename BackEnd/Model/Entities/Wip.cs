@@ -30,7 +30,7 @@ namespace manufacture_practice.Model.Entities
             PartNumber = wip.PartNumber;
             Operation = wip.Operation;
             Status = wip.Status;
-            Enabled = wip.Enabled;
+            Enabled = true;
             Updated = DateTime.UtcNow;
             UpdatedBy = wip.UpdatedBy;
         }
