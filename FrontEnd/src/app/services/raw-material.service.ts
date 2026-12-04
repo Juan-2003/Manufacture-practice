@@ -16,6 +16,10 @@ export class RawMaterialService{
         return this.http.get<RawMaterial[]>(this.apiUrl + "/getAllRawMaterials")
     }
 
+    getUnitOfMeasureTypes() : Observable<string[]>{
+        return this.http.get<string[]>(this.apiUrl + "/getUnitOfMeasureTypes")
+    }
+
     create(rawMaterial:RawMaterial): Observable<RawMaterial>{
         return this.http.post<RawMaterial>(this.apiUrl + "/createRawMaterial", rawMaterial)
     }
