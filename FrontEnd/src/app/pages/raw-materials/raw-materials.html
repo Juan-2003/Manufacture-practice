@@ -1,0 +1,19 @@
+<div>
+    <data-table
+        [title] = "'Raw Materials'"
+        [columns]="columns"
+        [data]="data"
+        (add) = "handleAdd()"
+        (update) = "handleUpdate($event)"
+        (delete) = "handleDelete($event)"
+    ></data-table>
+    
+    @if (showForm){
+        <dynamic-form 
+            [fields]="formFields"
+            (save) = "handleSave($event)"
+            [initialValue]="selectedRaw"
+        ></dynamic-form>
+    }
+    
+</div>
