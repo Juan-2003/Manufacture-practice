@@ -132,7 +132,7 @@ export class Wips {
           this.data = [...this.data, response];
         },
         error: (err) => {
-          console.log("Unexpected error deleting customer with id:" + wip.id);
+          console.log("Unexpected error creating wip with id:" + wip.id);
         }
       })
     }
@@ -148,7 +148,7 @@ export class Wips {
           this.dynamicForm.reset();
         },
         error: (err) => {
-          console.log("Unexpected error udpating customer with id:" + wip.id);
+          console.log("Unexpected error udpating wip with id:" + wip.id);
         }
       })
     }

@@ -98,7 +98,7 @@ export class RawMaterials {
             this.data = [...this.data, response];
           },
           error: (err) => {
-            console.log("Unexpected error deleting customer with id:" + rawMaterial.id);
+            console.log("Unexpected error creating raw material with id:" + rawMaterial.id);
           }
         })
       }
@@ -114,7 +114,7 @@ export class RawMaterials {
         this.dynamicForm.reset();
       },
       error: (err) => {
-        console.log("Unexpected error udpating customer with id:" + rawMaterial.id);
+        console.log("Unexpected error udpating raw material with id:" + rawMaterial.id);
       }
     })
   }

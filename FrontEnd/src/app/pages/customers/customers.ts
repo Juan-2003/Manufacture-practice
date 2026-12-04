@@ -79,7 +79,7 @@ export class Customers {
         this.data = [...this.data, response];
       },
       error: (err) => {
-        console.log("Unexpected error deleting customer with id:" + customer.id);
+        console.log("Unexpected error creating customer with id:" + customer.id);
       }
     })
   }
