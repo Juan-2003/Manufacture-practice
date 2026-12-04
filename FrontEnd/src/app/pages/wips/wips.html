@@ -1,0 +1,18 @@
+<div>
+    <data-table
+        [title] = "'Wip'"
+        [columns]="columns"
+        [data]="data"
+        (add) = "handleAdd()"
+        (update) = "handleUpdate($event)"
+        (delete) = "handleDelete($event)"
+    ></data-table>
+    
+    @if (showForm){
+        <dynamic-form 
+            [fields]="formFields"
+            (save) = "handleSave($event)"
+            [initialValue]="selectedWip"
+        ></dynamic-form>
+    }
+</div>
