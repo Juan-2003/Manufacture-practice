@@ -4,6 +4,8 @@ import { DataTable } from '../../components/data-table/data-table';
 import { Wip } from '../../models/wip.model';
 import { DynamicForm } from '../../components/dynamic-form/dynamic-form';
 import { FormField } from '../../models/formField.model';
+import { Customers } from '../customers/customers';
+import { CustomerService } from '../../services/customer.service';
 
 @Component({
   selector: 'app-wips',
@@ -17,12 +19,13 @@ export class Wips {
   selectedWip : Wip | null = null;
   @ViewChild(DynamicForm) dynamicForm!: DynamicForm
 
-  constructor(private wipService : WipService){}
+  constructor(private wipService : WipService, private customerService : CustomerService){}
 
   ngOnInit():void{
     this.getAllWips();
     this.getOperationTypes();
     this.getStatusTypes();
+    this.getAllCustomers();
   }
 
   columns = [
@@ -40,7 +43,7 @@ export class Wips {
   formFields: FormField[] = [
       { name: 'serialNumber', label: 'Serial Number', type: 'text', required: true },
       { name: 'workOrder', label: 'Work Order', type: 'text', required: true },
-      { name: 'customer', label: 'Customer', type: 'text', required: true },
+      { name: 'customerId', label: 'Customer', type: 'select', required: true,  options:[] },
       { name: 'partNumber', label: 'Part Number', type: 'text', required: true },
       { name: 'operation', label: 'Operation', type: 'select', required: true, options:[] },
       { name: 'status', label: 'Status', type: 'select', required: true, options:[] },
@@ -110,6 +113,16 @@ export class Wips {
         console.log("Unexpected error getting status options list");
       }
     })
+  }
+
+  private getAllCustomers(){
+      this.customerService.getAll().subscribe({
+        next: (response) => {
+          this.formFields.find(f => f.name === 'customerId')!.options =
+          response.map(c => ({ value: c.id, label: c.name }));
+        },
+        error: () => console.log('Unexpected error getting customers options list')
+      });
   }
 
 
